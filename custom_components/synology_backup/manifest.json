@@ -1,0 +1,14 @@
+{
+  "domain": "synology_backup",
+  "name": "Synology Backup",
+  "codeowners": [
+    "@jensstark"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jensstark/ha-synology-backup",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jensstark/ha-synology-backup/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

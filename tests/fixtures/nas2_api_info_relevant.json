@@ -1,0 +1,130 @@
+{
+  "data": {
+    "SYNO.API.Auth": {
+      "maxVersion": 7,
+      "minVersion": 1,
+      "path": "entry.cgi"
+    },
+    "SYNO.API.Auth.Key": {
+      "maxVersion": 7,
+      "minVersion": 7,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.Key.Code": {
+      "maxVersion": 7,
+      "minVersion": 7,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.RedirectURI": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.Type": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.UIConfig": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.Share": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.Share.Snapshot": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.TaskScheduler": {
+      "maxVersion": 4,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.TaskScheduler.Root": {
+      "maxVersion": 4,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Common.Log": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Common.MultiVerLun.Version": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Common.Statistic": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Common.Target": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Common.Version": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Explore.File": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Explore.Folder": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Explore.Job": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Explore.Target": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Explore.Version": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.SDS.Backup.Server.Fuse.Target": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    }
+  },
+  "success": true
+}

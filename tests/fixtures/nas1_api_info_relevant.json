@@ -1,0 +1,112 @@
+{
+  "data": {
+    "SYNO.API.Auth": {
+      "maxVersion": 7,
+      "minVersion": 1,
+      "path": "entry.cgi"
+    },
+    "SYNO.API.Auth.Key": {
+      "maxVersion": 7,
+      "minVersion": 7,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.Key.Code": {
+      "maxVersion": 7,
+      "minVersion": 7,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.RedirectURI": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.Type": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.API.Auth.UIConfig": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Backup.Repository": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Backup.Target": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Backup.Task": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Backup.Version": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.Share": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.Share.Snapshot": {
+      "maxVersion": 2,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.TaskScheduler": {
+      "maxVersion": 4,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.Core.TaskScheduler.Root": {
+      "maxVersion": 4,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.DR.Plan": {
+      "maxVersion": 3,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.DR.Plan.DRSite": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.DR.Plan.MainSite": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    },
+    "SYNO.DR.Plan.Site": {
+      "maxVersion": 1,
+      "minVersion": 1,
+      "path": "entry.cgi",
+      "requestFormat": "JSON"
+    }
+  },
+  "success": true
+}

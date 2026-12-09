@@ -1,0 +1,21 @@
+{
+  "data": {
+    "tasks": [
+      {
+        "action": "Quick test on all supported drives",
+        "app_name": "S.M.A.R.T. Test",
+        "can_delete": true,
+        "can_edit": true,
+        "can_run": true,
+        "enable": true,
+        "id": 3,
+        "name": "Task 3",
+        "next_trigger_time": "2026-12-13 00:00",
+        "owner": "**REDACTED**",
+        "type": "custom"
+      }
+    ],
+    "total": 1
+  },
+  "success": true
+}

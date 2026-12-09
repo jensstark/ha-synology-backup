@@ -1,0 +1,30 @@
+{
+  "data": {
+    "data_enc": false,
+    "data_type": "entire_dsm",
+    "ext3ShareList": [],
+    "name": "Backup NAS1",
+    "repo_id": 5,
+    "source": {
+      "app_config": [],
+      "app_list": [],
+      "app_name_list": [],
+      "backup_filter": {
+        "exclude_list": [],
+        "whitelist": []
+      },
+      "backup_volumes": [],
+      "file_list": [],
+      "folder_list": [],
+      "share_list": {}
+    },
+    "state": "backupable",
+    "status": "none",
+    "target_id": "NAS1_2.hbk",
+    "target_type": "image",
+    "task_id": 5,
+    "transfer_type": "image_remote",
+    "type": "image:image_remote"
+  },
+  "success": true
+}

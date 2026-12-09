@@ -1,0 +1,59 @@
+{
+  "data": {
+    "is_modified": false,
+    "last_bkp_end_time": "2026/12/09 03:27:01",
+    "last_bkp_error": "",
+    "last_bkp_error_code": 4401,
+    "last_bkp_progress": 45,
+    "last_bkp_result": "done",
+    "last_bkp_success_time": "2026/12/09 03:01:41",
+    "last_bkp_time": "2026/12/09 03:27:01",
+    "next_bkp_time": "2026/12/10 02:30",
+    "schedule": {
+      "schedule": {
+        "date": "2026/12/9",
+        "date_type": 0,
+        "hour": 2,
+        "last_work_hour": 2,
+        "min": 30,
+        "monthly_week": [],
+        "next_trigger_time": "2026-12-10 02:30",
+        "repeat": 0,
+        "repeat_hour": 0,
+        "repeat_hour_store_config": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "repeat_min": 0,
+        "repeat_min_store_config": [],
+        "week_name": "0,1,2,3,4,5,6"
+      },
+      "schedule_enable": true
+    },
+    "state": "backupable",
+    "status": "none",
+    "task_id": 2
+  },
+  "success": true
+}

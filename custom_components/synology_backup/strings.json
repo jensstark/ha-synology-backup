@@ -1,0 +1,139 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Synology NAS",
+        "description": "Read-only monitoring of Hyper Backup tasks and snapshots. Use a DSM user of its own, not the one of the Synology DSM integration.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "verify_ssl": "Verify SSL certificate",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "Name or IP address of the NAS, e.g. nas.example.lan",
+          "port": "HTTPS port of DSM (default 5001)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to {host} again",
+        "description": "The NAS refused the login. Enter the user name and password again.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the NAS.",
+      "ssl_error": "The SSL certificate could not be verified. Check the host name or switch off verification.",
+      "invalid_auth": "User name or password is wrong, or the user may not use DSM (application privileges).",
+      "account_disabled": "The account is disabled.",
+      "permission_denied": "The account has no permission to log in.",
+      "two_factor": "The account uses two-factor authentication. Switch it off for this user.",
+      "ip_blocked": "The NAS has blocked this IP address after failed logins.",
+      "password_expired": "The password has expired or must be changed. Log in once in DSM.",
+      "no_serial": "The NAS did not report a serial number.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This NAS is already configured.",
+      "reauth_successful": "Login updated.",
+      "wrong_nas": "These credentials belong to a different NAS."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Synology Backup options",
+        "data": {
+          "scan_interval_minutes": "Polling interval",
+          "stale_hours": "Problem if no successful backup for",
+          "scheduled_tasks": "Sensors for task scheduler entries"
+        },
+        "data_description": {
+          "stale_hours": "Hours since the last successful run after which a task counts as a problem.",
+          "scheduled_tasks": "Next run of user-defined tasks (e.g. scripts). DSM offers no last run or result for them."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem",
+        "state_attributes": {
+          "reasons": {
+            "name": "Reasons"
+          },
+          "stale_after_hours": {
+            "name": "Threshold (hours)"
+          },
+          "last_success": {
+            "name": "Last success"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last_run": {
+        "name": "Last run"
+      },
+      "last_success": {
+        "name": "Last success"
+      },
+      "last_result": {
+        "name": "Last result",
+        "state": {
+          "done": "Successful",
+          "failed": "Failed",
+          "partial": "Partially successful",
+          "cancel": "Cancelled",
+          "suspend": "Suspended",
+          "none": "Never run",
+          "other": "Other"
+        }
+      },
+      "next_run": {
+        "name": "Next run"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Waiting",
+          "running": "Running"
+        }
+      },
+      "target_size": {
+        "name": "Target size"
+      },
+      "snapshot_count": {
+        "name": "Snapshots {share}"
+      },
+      "snapshot_newest": {
+        "name": "Newest snapshot {share}"
+      },
+      "scheduled_next_run": {
+        "name": "Next run {name}"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "The NAS refused the login (DSM error {code})."
+    },
+    "api_error": {
+      "message": "DSM call {api} failed with error {code}."
+    },
+    "cannot_connect": {
+      "message": "Cannot reach the NAS: {error}"
+    }
+  },
+  "issues": {
+    "auth_failed": {
+      "title": "Synology Backup: login to {host} failed",
+      "description": "The NAS refused the login (DSM error {code}). Backup monitoring for this NAS is paused. Open Settings → Devices & services → Synology Backup and re-enter the credentials."
+    }
+  }
+}

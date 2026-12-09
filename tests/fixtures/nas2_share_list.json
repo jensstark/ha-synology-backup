@@ -1,0 +1,38 @@
+{
+  "data": {
+    "shares": [
+      {
+        "desc": "**REDACTED**",
+        "enc_auto_mount": false,
+        "encryption": 0,
+        "is_aclmode": true,
+        "is_usb_share": false,
+        "name": "share16",
+        "quota_value": 0,
+        "share_quota_logical_size": 15951.63671875,
+        "share_quota_physical_size": 15951.66796875,
+        "share_quota_status": "v2",
+        "share_quota_used": 15951.63671875,
+        "uuid": "f5928d92-3803-493c-8b0d-6682c727bdac",
+        "vol_path": "/volume1"
+      },
+      {
+        "desc": "**REDACTED**",
+        "enc_auto_mount": false,
+        "encryption": 0,
+        "is_aclmode": true,
+        "is_usb_share": false,
+        "name": "share17",
+        "quota_value": 0,
+        "share_quota_logical_size": 1032284.1875,
+        "share_quota_physical_size": 1033036.5625,
+        "share_quota_status": "v2",
+        "share_quota_used": 1032284.1875,
+        "uuid": "1dc65f0f-9c4d-4f95-894f-7a88aa82b8c8",
+        "vol_path": "/volume1"
+      }
+    ],
+    "total": 2
+  },
+  "success": true
+}

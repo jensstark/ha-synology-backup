@@ -1,0 +1,139 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Synology-NAS",
+        "description": "Nur lesende Überwachung von Hyper-Backup-Aufgaben und Snapshots. Verwende einen eigenen DSM-Benutzer, nicht den der Integration Synology DSM.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "verify_ssl": "SSL-Zertifikat prüfen",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "host": "Name oder IP-Adresse der NAS, z. B. nas.example.lan",
+          "port": "HTTPS-Port von DSM (Standard 5001)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut bei {host} anmelden",
+        "description": "Die NAS hat die Anmeldung abgelehnt. Gib Benutzername und Passwort erneut ein.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zur NAS.",
+      "ssl_error": "Das SSL-Zertifikat konnte nicht geprüft werden. Hostnamen prüfen oder die Prüfung abschalten.",
+      "invalid_auth": "Benutzername oder Passwort falsch, oder der Benutzer darf DSM nicht verwenden (Anwendungsberechtigungen).",
+      "account_disabled": "Das Konto ist deaktiviert.",
+      "permission_denied": "Das Konto darf sich nicht anmelden.",
+      "two_factor": "Das Konto verwendet die Zwei-Faktor-Anmeldung. Schalte sie für diesen Benutzer ab.",
+      "ip_blocked": "Die NAS hat diese IP-Adresse nach Fehlversuchen gesperrt.",
+      "password_expired": "Das Passwort ist abgelaufen oder muss geändert werden. Melde dich einmal in DSM an.",
+      "no_serial": "Die NAS hat keine Seriennummer gemeldet.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Diese NAS ist bereits eingerichtet.",
+      "reauth_successful": "Anmeldung aktualisiert.",
+      "wrong_nas": "Diese Zugangsdaten gehören zu einer anderen NAS."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen Synology Backup",
+        "data": {
+          "scan_interval_minutes": "Abfrageintervall",
+          "stale_hours": "Problem, wenn kein erfolgreiches Backup seit",
+          "scheduled_tasks": "Sensoren für Aufgabenplaner-Einträge"
+        },
+        "data_description": {
+          "stale_hours": "Stunden seit dem letzten erfolgreichen Lauf, nach denen eine Aufgabe als Problem gilt.",
+          "scheduled_tasks": "Nächster Lauf benutzerdefinierter Aufgaben (z. B. Skripte). Letzten Lauf und Ergebnis liefert DSM dafür nicht."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem",
+        "state_attributes": {
+          "reasons": {
+            "name": "Gründe"
+          },
+          "stale_after_hours": {
+            "name": "Schwelle (Stunden)"
+          },
+          "last_success": {
+            "name": "Letzter Erfolg"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last_run": {
+        "name": "Letzter Lauf"
+      },
+      "last_success": {
+        "name": "Letzter Erfolg"
+      },
+      "last_result": {
+        "name": "Letztes Ergebnis",
+        "state": {
+          "done": "Erfolgreich",
+          "failed": "Fehlgeschlagen",
+          "partial": "Teilweise erfolgreich",
+          "cancel": "Abgebrochen",
+          "suspend": "Angehalten",
+          "none": "Noch nie gelaufen",
+          "other": "Anderer Wert"
+        }
+      },
+      "next_run": {
+        "name": "Nächster Lauf"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Wartet",
+          "running": "Läuft"
+        }
+      },
+      "target_size": {
+        "name": "Zielgröße"
+      },
+      "snapshot_count": {
+        "name": "Snapshots {share}"
+      },
+      "snapshot_newest": {
+        "name": "Neuester Snapshot {share}"
+      },
+      "scheduled_next_run": {
+        "name": "Nächster Lauf {name}"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Die NAS hat die Anmeldung abgelehnt (DSM-Fehler {code})."
+    },
+    "api_error": {
+      "message": "DSM-Aufruf {api} ist mit Fehler {code} fehlgeschlagen."
+    },
+    "cannot_connect": {
+      "message": "NAS nicht erreichbar: {error}"
+    }
+  },
+  "issues": {
+    "auth_failed": {
+      "title": "Synology Backup: Anmeldung bei {host} fehlgeschlagen",
+      "description": "Die NAS hat die Anmeldung abgelehnt (DSM-Fehler {code}). Die Backup-Überwachung dieser NAS ruht. Öffne Einstellungen → Geräte & Dienste → Synology Backup und gib die Zugangsdaten erneut ein."
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "data": {
+    "tasks": [
+      {
+        "action": "Run: **REDACTED SCRIPT**",
+        "can_delete": true,
+        "can_edit": true,
+        "can_run": true,
+        "enable": true,
+        "id": 15,
+        "name": "HOME Statuspuefung",
+        "next_trigger_time": "2026-12-09 20:22",
+        "owner": "**REDACTED**",
+        "real_owner": "**REDACTED**",
+        "type": "script"
+      },
+      {
+        "action": "Run: **REDACTED SCRIPT**",
+        "can_delete": true,
+        "can_edit": true,
+        "can_run": true,
+        "enable": true,
+        "id": 14,
+        "name": "App Dump",
+        "next_trigger_time": "2026-12-10 01:00",
+        "owner": "**REDACTED**",
+        "real_owner": "**REDACTED**",
+        "type": "script"
+      },
+      {
+        "action": "Back up data to a public cloud service",
+        "app_name": "Hyper Backup",
+        "can_delete": true,
+        "can_edit": false,
+        "can_run": false,
+        "enable": true,
+        "id": 12,
+        "name": "Synology C2",
+        "next_trigger_time": "2026-12-10 02:30",
+        "owner": "**REDACTED**",
+        "real_owner": "**REDACTED**",
+        "type": "custom"
+      },
+      {
+        "action": "Back up data to remote volume",
+        "app_name": "Hyper Backup",
+        "can_delete": true,
+        "can_edit": true,
+        "can_run": false,
+        "enable": true,
+        "id": 10,
+        "name": "Backup NAS1",
+        "next_trigger_time": "2026-12-10 03:00",
+        "owner": "**REDACTED**",
+        "real_owner": "**REDACTED**",
+        "type": "custom"
+      },
+      {
+        "action": "Backup Integrity Check",
+        "app_name": "Hyper Backup",
+        "can_delete": true,
+        "can_edit": false,
+        "can_run": false,
+        "enable": true,
+        "id": 11,
+        "name": "Backup NAS1",
+        "next_trigger_time": "2026-12-13 05:00",
+        "owner": "**REDACTED**",
+        "real_owner": "**REDACTED**",
+        "type": "custom"
+      },
+      {
+        "action": "Backup Integrity Check",
+        "app_name": "Hyper Backup",
+        "can_delete": true,
+        "can_edit": false,
+        "can_run": false,
+        "enable": true,
+        "id": 13,
+        "name": "Synology C2",
+        "next_trigger_time": "2026-12-13 07:30",
+        "owner": "**REDACTED**",
+        "real_owner": "**REDACTED**",
+        "type": "custom"
+      },
+      {
+        "action": "Run: **REDACTED SCRIPT**",
+        "can_delete": true,
+        "can_edit": true,
+        "can_run": true,
+        "enable": false,
+        "id": 7,
+        "name": "Install portainer",
+        "next_trigger_time": "-",
+        "owner": "**REDACTED**",
+        "real_owner": "**REDACTED**",
+        "type": "script"
+      }
+    ],
+    "total": 7
+  },
+  "success": true
+}

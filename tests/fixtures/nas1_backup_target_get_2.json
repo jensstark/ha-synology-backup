@@ -1,0 +1,24 @@
+{
+  "data": {
+    "capability": {
+      "support_download": true,
+      "support_filter": true,
+      "support_statistics": true
+    },
+    "data_comp": true,
+    "data_enc": true,
+    "format_type": "cloud_image",
+    "host_name": "NAS1",
+    "is_online": true,
+    "last_detect_time": "2026/12/06 08:15",
+    "max_version_source_size": 6983479880,
+    "owner_id": 0,
+    "owner_name": "**REDACTED**",
+    "source_size": 989973564,
+    "support_multi_version": true,
+    "uni_key": "**REDACTED**",
+    "used_size": 1591502941,
+    "used_size_cache": 190533830
+  },
+  "success": true
+}

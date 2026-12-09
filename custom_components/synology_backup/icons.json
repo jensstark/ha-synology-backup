@@ -1,0 +1,53 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "default": "mdi:backup-restore",
+        "state": {
+          "on": "mdi:alert-circle"
+        }
+      }
+    },
+    "sensor": {
+      "last_run": {
+        "default": "mdi:history"
+      },
+      "last_success": {
+        "default": "mdi:check-circle-outline"
+      },
+      "last_result": {
+        "default": "mdi:help-circle-outline",
+        "state": {
+          "done": "mdi:check-circle",
+          "failed": "mdi:close-circle",
+          "partial": "mdi:alert-circle",
+          "cancel": "mdi:cancel",
+          "suspend": "mdi:pause-circle",
+          "none": "mdi:minus-circle-outline",
+          "other": "mdi:help-circle"
+        }
+      },
+      "next_run": {
+        "default": "mdi:calendar-clock"
+      },
+      "status": {
+        "default": "mdi:timer-sand",
+        "state": {
+          "running": "mdi:sync"
+        }
+      },
+      "target_size": {
+        "default": "mdi:database"
+      },
+      "snapshot_count": {
+        "default": "mdi:camera-burst"
+      },
+      "snapshot_newest": {
+        "default": "mdi:camera-timer"
+      },
+      "scheduled_next_run": {
+        "default": "mdi:calendar-check"
+      }
+    }
+  }
+}
