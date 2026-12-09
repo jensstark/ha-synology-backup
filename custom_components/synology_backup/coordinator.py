@@ -132,8 +132,6 @@ class SynologyBackupCoordinator(DataUpdateCoordinator[SynologyBackupData]):
 
     def task(self, task_id: int) -> BackupTask | None:
         """Return the current data of a task, or None if it is missing."""
-        if self.data is None:
-            return None
         return self.data.tasks.get(task_id)
 
     def problem_reasons(self, task_id: int, now: datetime | None = None) -> list[str]:
