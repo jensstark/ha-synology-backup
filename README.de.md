@@ -13,7 +13,8 @@ Die Integration startet, stoppt oder ändert nichts auf der NAS. Sie ruft nur
 
 ## Voraussetzungen
 
-- Home Assistant 2026.10 oder neuer
+- Home Assistant 2026.10 oder neuer (die Integration importiert `BinarySensorDeviceClass` aus
+  `homeassistant.components.binary_sensor.const`, das es in 2026.9 noch nicht gibt)
 - Synology-NAS mit DSM 7 (getestet mit DSM 7.4.1 auf DS923+ und DS124)
 - Ein **eigener DSM-Benutzer** für diese Integration (nicht der der Integration
   Synology DSM), ohne Zwei-Faktor-Anmeldung.

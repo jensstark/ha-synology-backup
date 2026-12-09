@@ -65,8 +65,8 @@ def _user_schema(defaults: Mapping[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_VERIFY_SSL, default=defaults.get(CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL)
             ): bool,
-            vol.Required(CONF_USERNAME, default=defaults.get(CONF_USERNAME, "")): str,
-            vol.Required(CONF_PASSWORD): PASSWORD_SELECTOR,
+            vol.Required(vol.Secret(CONF_USERNAME), default=defaults.get(CONF_USERNAME, "")): str,
+            vol.Required(vol.Secret(CONF_PASSWORD)): PASSWORD_SELECTOR,
         }
     )
 
@@ -156,8 +156,10 @@ class SynologyBackupConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="reauth_confirm",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_USERNAME, default=entry.data.get(CONF_USERNAME, "")): str,
-                    vol.Required(CONF_PASSWORD): PASSWORD_SELECTOR,
+                    vol.Required(
+                        vol.Secret(CONF_USERNAME), default=entry.data.get(CONF_USERNAME, "")
+                    ): str,
+                    vol.Required(vol.Secret(CONF_PASSWORD)): PASSWORD_SELECTOR,
                 }
             ),
             description_placeholders={"host": str(entry.data.get(CONF_HOST))},

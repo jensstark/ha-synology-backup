@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 0.1.2 - 2026-12-09
+
+### Changed
+- User name and password are marked as `probatio.Secret` in the config and
+  reauthentication forms, so validation errors never show their values.
+
+### Fixed
+- Corrected the 0.1.1 notes: probatio replaced voluptuous in Home Assistant
+  **2026.9** (an `import voluptuous` is redirected to probatio there, so 0.1.0
+  ran unchanged). The minimum stays 2026.10 for a different reason:
+  `homeassistant.components.binary_sensor.const`, from which the integration
+  imports `BinarySensorDeviceClass`, only exists from 2026.10 (not in
+  2026.9.0–2026.9.4), and from 2026.10 the flow methods are typed with
+  `probatio.Schema`.
+
 ## 0.1.1 - 2026-12-09
 
 ### Fixed
@@ -11,8 +26,8 @@ All notable changes to this project are documented here. The format follows
   deprecated `via_device` (Home Assistant warned that it stops working in 2027.8).
 
 ### Changed
-- Requires Home Assistant 2026.10 or newer: form schemas use probatio, which
-  replaced voluptuous in Home Assistant 2026.10.
+- Requires Home Assistant 2026.10 or newer. Form schemas use probatio
+  (see the correction in 0.1.2).
 - Tests run against Home Assistant 2026.10 on Python 3.14.
 
 ## 0.1.0 - 2026-12-09

@@ -13,7 +13,8 @@ calls `list`, `status`, `get` and `getinfo` methods of the DSM web API.
 
 ## Requirements
 
-- Home Assistant 2026.10 or newer
+- Home Assistant 2026.10 or newer (the integration imports `BinarySensorDeviceClass` from
+  `homeassistant.components.binary_sensor.const`, which 2026.9 does not have yet)
 - Synology NAS with DSM 7 (tested with DSM 7.4.1 on a DS923+ and a DS124)
 - A **DSM user of its own** for this integration (not the one of the Synology
   DSM integration), with two-factor authentication off.

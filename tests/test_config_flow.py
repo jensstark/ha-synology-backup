@@ -11,6 +11,8 @@ from homeassistant.config_entries import SOURCE_USER
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import config_validation as cv
+import probatio
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -47,6 +49,25 @@ async def test_user_flow(hass: HomeAssistant, fake_session: FakeSession, dsm: Fa
     assert result["data"] == ENTRY_DATA
     assert result["result"].unique_id == SERIAL
     assert dsm.logouts == 1
+
+
+async def test_credentials_are_secret_fields(hass: HomeAssistant) -> None:
+    """Secret keys keep name, default and selector for the frontend."""
+    result = await _start(hass)
+    fields = {
+        f["name"]: f
+        for f in probatio.to_field_list(
+            result["data_schema"], custom_serializer=cv.custom_serializer
+        )
+    }
+    assert fields[CONF_USERNAME]["secret"] is True
+    assert fields[CONF_USERNAME]["required"] is True
+    assert fields[CONF_PASSWORD]["secret"] is True
+    assert fields[CONF_PASSWORD]["selector"]["text"]["type"] == "password"
+    assert "secret" not in fields["host"]
+    validated = result["data_schema"]({**ENTRY_DATA})
+    assert validated[CONF_USERNAME] == ENTRY_DATA[CONF_USERNAME]
+    assert validated[CONF_PASSWORD] == ENTRY_DATA[CONF_PASSWORD]
 
 
 @pytest.mark.parametrize(
