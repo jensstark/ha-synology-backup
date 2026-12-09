@@ -43,7 +43,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SynologyBackupConfigEntr
     entry.runtime_data = coordinator
 
     info = coordinator.data.info
-    dr.async_get(hass).async_get_or_create(
+    nas_device = dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={(DOMAIN, nas_id(entry))},
         name=entry.title,
@@ -51,6 +51,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SynologyBackupConfigEntr
         model=info.model,
         sw_version=info.version,
     )
+    coordinator.nas_device_id = nas_device.id
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     return True

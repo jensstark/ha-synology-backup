@@ -73,6 +73,8 @@ class SynologyBackupCoordinator(DataUpdateCoordinator[SynologyBackupData]):
         # task that disappears from Hyper Backup is reported instead of silently dropped.
         self.known_task_ids: set[int] = set()
         self.task_names: dict[int, str] = {}
+        # Device registry ID of the NAS; task devices point to it via via_device_id.
+        self.nas_device_id: str | None = None
 
     @property
     def issue_id(self) -> str:

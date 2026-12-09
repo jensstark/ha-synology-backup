@@ -30,11 +30,11 @@ async def test_setup_and_unload(
     assert hass.states.get("binary_sensor.synology_c2_problem").state == "off"
 
     devices = dr.async_get(hass)
-    nas = devices.async_get_device(identifiers={(DOMAIN, SERIAL)})
+    nas = devices.async_get_device_by_identifier((DOMAIN, SERIAL), entry.entry_id)
     assert nas is not None
     assert nas.model == "DS923+"
     assert nas.sw_version == "DSM 7.4.1-90080 Update 2"
-    task = devices.async_get_device(identifiers={(DOMAIN, f"{SERIAL}_task_5")})
+    task = devices.async_get_device_by_identifier((DOMAIN, f"{SERIAL}_task_5"), entry.entry_id)
     assert task is not None
     assert task.name == "Backup NAS1"
     assert task.via_device_id == nas.id
@@ -133,9 +133,9 @@ async def test_missing_task_and_device_removal(
     assert hass.states.get("sensor.synology_c2_last_run").state == STATE_UNAVAILABLE
 
     devices = dr.async_get(hass)
-    gone = devices.async_get_device(identifiers={(DOMAIN, f"{SERIAL}_task_2")})
-    present = devices.async_get_device(identifiers={(DOMAIN, f"{SERIAL}_task_5")})
-    nas = devices.async_get_device(identifiers={(DOMAIN, SERIAL)})
+    gone = devices.async_get_device_by_identifier((DOMAIN, f"{SERIAL}_task_2"), entry.entry_id)
+    present = devices.async_get_device_by_identifier((DOMAIN, f"{SERIAL}_task_5"), entry.entry_id)
+    nas = devices.async_get_device_by_identifier((DOMAIN, SERIAL), entry.entry_id)
     assert not await async_remove_config_entry_device(hass, entry, present)
     assert not await async_remove_config_entry_device(hass, entry, nas)
     assert await async_remove_config_entry_device(hass, entry, gone)
@@ -156,7 +156,9 @@ async def test_missing_task_survives_restart(
     problem = hass.states.get("binary_sensor.synology_c2_problem")
     assert problem.state == STATE_ON
     assert problem.attributes["reasons"] == ["task_missing"]
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, f"{SERIAL}_task_2")})
+    device = dr.async_get(hass).async_get_device_by_identifier(
+        (DOMAIN, f"{SERIAL}_task_2"), entry.entry_id
+    )
     assert device.name == "Synology C2"
 
 

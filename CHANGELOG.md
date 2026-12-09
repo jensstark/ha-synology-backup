@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 0.1.1 - 2026-12-09
+
+### Fixed
+- Task devices link to the NAS device with `via_device_id` instead of the
+  deprecated `via_device` (Home Assistant warned that it stops working in 2027.8).
+
+### Changed
+- Requires Home Assistant 2026.8 or newer.
+- Tests run against Home Assistant 2026.10 on Python 3.14.
+
 ## 0.1.0 - 2026-12-09
 
 ### Added

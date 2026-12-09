@@ -13,7 +13,7 @@ calls `list`, `status`, `get` and `getinfo` methods of the DSM web API.
 
 ## Requirements
 
-- Home Assistant 2026.3 or newer
+- Home Assistant 2026.8 or newer
 - Synology NAS with DSM 7 (tested with DSM 7.4.1 on a DS923+ and a DS124)
 - A **DSM user of its own** for this integration (not the one of the Synology
   DSM integration), with two-factor authentication off.
