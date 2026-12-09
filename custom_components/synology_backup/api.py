@@ -254,6 +254,13 @@ class SynologyBackupApi:
         """Whether the NAS offers an API (known after login)."""
         return api in self._apis
 
+    async def _offers(self, api: str) -> bool:
+        """Log in if needed (which discovers the APIs), then check for an API."""
+        async with self._lock:
+            if self._sid is None:
+                await self._login()
+        return self.has_api(api)
+
     async def _post(self, path: str, data: dict[str, Any]) -> dict[str, Any]:
         try:
             async with self._session.post(
@@ -370,7 +377,7 @@ class SynologyBackupApi:
 
     async def get_backup_tasks(self) -> dict[int, BackupTask]:
         """All Hyper Backup tasks with status and target (empty without Hyper Backup)."""
-        if not self.has_api(API_BACKUP_TASK):
+        if not await self._offers(API_BACKUP_TASK):
             return {}
         listing = await self.request(API_BACKUP_TASK, "list", 1, additional=TASK_ADDITIONAL)
         raw_tasks = [
@@ -430,7 +437,7 @@ class SynologyBackupApi:
 
     async def get_snapshots(self) -> dict[str, ShareSnapshots]:
         """Snapshot count and newest snapshot of every shared folder."""
-        if not self.has_api(API_SNAPSHOT):
+        if not await self._offers(API_SNAPSHOT):
             return {}
         listing = await self.request(API_SHARE, "list", 1)
         names = [str(s["name"]) for s in listing.get("shares") or [] if s.get("name")]
@@ -457,7 +464,7 @@ class SynologyBackupApi:
 
     async def get_scheduled_tasks(self) -> dict[int, ScheduledTask]:
         """Tasks of the DSM task scheduler (script and other user tasks)."""
-        if not self.has_api(API_TASK_SCHEDULER):
+        if not await self._offers(API_TASK_SCHEDULER):
             return {}
         data = await self.request(API_TASK_SCHEDULER, "list", 3, offset=0, limit=200)
         tasks: dict[int, ScheduledTask] = {}
