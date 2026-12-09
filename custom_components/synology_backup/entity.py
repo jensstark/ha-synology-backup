@@ -66,15 +66,22 @@ class TaskEntity(CoordinatorEntity[SynologyBackupCoordinator]):
         self.task_id = task_id
         entry = coordinator.config_entry
         self._attr_unique_id = f"{task_device_id(entry, task_id)}_{description.key}"
-        device_info = DeviceInfo(
-            identifiers={(DOMAIN, task_device_id(entry, task_id))},
-            name=coordinator.task_names.get(task_id, f"Hyper Backup {task_id}"),
-            manufacturer=MANUFACTURER,
-            model="Hyper Backup",
-        )
+        identifiers = {(DOMAIN, task_device_id(entry, task_id))}
+        name = coordinator.task_names.get(task_id, f"Hyper Backup {task_id}")
+        # Pass via_device_id to the constructor: item assignment is deprecated
+        # since DeviceInfo became a dataclass (Home Assistant 2026.12).
         if coordinator.nas_device_id is not None:
-            device_info["via_device_id"] = coordinator.nas_device_id
-        self._attr_device_info = device_info
+            self._attr_device_info = DeviceInfo(
+                identifiers=identifiers,
+                name=name,
+                manufacturer=MANUFACTURER,
+                model="Hyper Backup",
+                via_device_id=coordinator.nas_device_id,
+            )
+        else:
+            self._attr_device_info = DeviceInfo(
+                identifiers=identifiers, name=name, manufacturer=MANUFACTURER, model="Hyper Backup"
+            )
 
     @property
     def task(self) -> BackupTask | None:

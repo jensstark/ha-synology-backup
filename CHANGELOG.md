@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 0.1.3 - 2026-12-09
+
+### Fixed
+- `via_device_id` is passed to the `DeviceInfo` constructor instead of being
+  set as an item afterwards; Home Assistant 2026.12 warned that item assignment
+  stops working in 2027.12 (device infos are dataclasses now).
+
 ## 0.1.2 - 2026-12-09
 
 ### Changed
