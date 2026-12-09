@@ -30,7 +30,7 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 from homeassistant.util import dt as dt_util
-import voluptuous as vol
+import probatio as vol
 
 from .api import DsmInfo, SynologyAuthError, SynologyBackupApi, SynologyConnectionError
 from .const import (

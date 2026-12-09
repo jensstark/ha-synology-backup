@@ -11,7 +11,8 @@ All notable changes to this project are documented here. The format follows
   deprecated `via_device` (Home Assistant warned that it stops working in 2027.8).
 
 ### Changed
-- Requires Home Assistant 2026.8 or newer.
+- Requires Home Assistant 2026.10 or newer: form schemas use probatio, which
+  replaced voluptuous in Home Assistant 2026.10.
 - Tests run against Home Assistant 2026.10 on Python 3.14.
 
 ## 0.1.0 - 2026-12-09
